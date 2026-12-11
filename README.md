@@ -61,7 +61,10 @@ struct MyApp: App {
 takes a few seconds to write a report, so a single pass at start would miss the crash that caused the restart and it
 would wait for the start after that. `sendNewReports()` is the single pass.
 
-Neither throws nor crashes the host. Every problem, including a bad DSN, ends up as a line in
+If the app lets the user turn sharing off, call `reset()` when they do and do not call `sendNewReports` while it is
+off. Turning it back on then starts from that moment, as on a first run.
+
+Neither send method throws or crashes the host. Every problem, including a bad DSN, ends up as a line in
 `summary.errors`.
 
 Defaults you can change on `CrashReporter.init`: `processName` and `bundleID` (reports are matched by
