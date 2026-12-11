@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "indentation": { "spaces": 4 },
+  "lineLength": 120,
+  "maximumBlankLines": 1,
+  "respectsExistingLineBreaks": true,
+  "lineBreakBeforeControlFlowKeywords": false,
+  "lineBreakBeforeEachArgument": false,
+  "multiElementCollectionTrailingCommas": true,
+  "spacesBeforeEndOfLineComments": 2,
+  "rules": {
+    "NeverForceUnwrap": true,
+    "NeverUseForceTry": true,
+    "NoBlockComments": true,
+    "OrderedImports": true,
+    "AlwaysUseLowerCamelCase": true,
+    "UseEarlyExits": false,
+    "OmitExplicitReturns": false,
+    "AllPublicDeclarationsHaveDocumentation": false
+  }
+}

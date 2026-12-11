@@ -1,0 +1,56 @@
+name: ci
+
+# Runs on a GitHub-hosted macOS runner: this repo is public, so it never uses a self-hosted one.
+# The job is named "ci / build" because that is the status check the dryan-review ruleset requires on main.
+# Actions are pinned to a commit (the tag is in the comment).
+# The Swift steps skip on a branch cut before the package existed (the bot's CODEOWNERS PR), so the
+# required check can still report there.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ci / build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          clean: true
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Swift lint
+        if: hashFiles('Package.swift') != ''
+        run: find Sources Tests -name '*.swift' -print0 | xargs -0 xcrun swift-format lint --strict
+
+      # AGENTS.md: no em or en dashes anywhere.
+      - name: No em or en dashes
+        run: |
+          # Octal UTF-8 bytes: the runner's bash 3.2 has no \u escapes.
+          em=$(printf '\342\200\224')
+          en=$(printf '\342\200\223')
+          if git grep -nI -e "$em" -e "$en"; then
+            echo "::error::em or en dash found (see above)"
+            exit 1
+          fi
+
+      - name: Tests
+        if: hashFiles('Package.swift') != ''
+        run: swift test
+
+      - name: Release build
+        if: hashFiles('Package.swift') != ''
+        run: swift build -c release
