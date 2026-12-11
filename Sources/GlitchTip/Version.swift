@@ -2,5 +2,5 @@
 /// root holds the same string and a test keeps the two equal, so a release bumps both.
 public enum GlitchTipSDK {
     public static let name = "glitchtip-swift"
-    public static let version = "1.0.0"
+    public static let version = "1.1.0"
 }

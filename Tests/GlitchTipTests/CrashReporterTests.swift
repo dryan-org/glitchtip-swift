@@ -76,6 +76,21 @@ struct CrashReporterTests {
         #expect(harness.server.requests.count == 1)
     }
 
+    @Test func resetStartsOverSoACrashFromBeforeIsNeverSent() async throws {
+        let harness = try harness()
+        defer { harness.directory.remove() }
+        try seedState(harness, baseline: testNow.addingTimeInterval(-day))
+        try writeCrash(harness, at: testNow.addingTimeInterval(-60))
+
+        try harness.reporter.reset()
+        try harness.reporter.reset()
+        let summary = await harness.reporter.run(now: testNow)
+
+        #expect(summary == CrashReportSummary())
+        #expect(harness.server.requests.isEmpty)
+        #expect(abs(try savedState(harness).baseline.timeIntervalSince(testNow)) < 1)
+    }
+
     @Test func aSuccessfulUploadMarksTheReportHandled() async throws {
         let harness = try harness()
         defer { harness.directory.remove() }

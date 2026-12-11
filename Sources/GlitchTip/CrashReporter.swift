@@ -93,6 +93,14 @@ public struct CrashReporter: Sendable {
         return summary
     }
 
+    /// Forgets the starting point and the handled reports. Call it when the user turns sharing off: the next
+    /// `sendNewReports()` then starts over from that moment, so a crash from the time sharing was off is never sent.
+    public func reset() throws {
+        let url = try stateURL ?? CrashStateStore.defaultURL(directoryName: bundleID ?? processName)
+        guard FileManager.default.fileExists(atPath: url.path) else { return }
+        try FileManager.default.removeItem(at: url)
+    }
+
     @discardableResult
     func run(now: Date) async -> CrashReportSummary {
         var summary = CrashReportSummary()
