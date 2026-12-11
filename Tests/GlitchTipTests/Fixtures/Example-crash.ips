@@ -1,0 +1,194 @@
+{"app_name":"Example","timestamp":"2026-03-14 09:26:53.00 +0100","app_version":"2.4.0","slice_uuid":"0a1b2c3d-1111-2222-3333-444455556666","build_version":"57","platform":1,"bundleID":"com.example.app","share_with_app_devs":1,"is_first_party":0,"bug_type":"309","os_version":"macOS 14.5 (23F79)","roots_installed":0,"name":"Example","incident_id":"B2C3D4E5-1111-4222-8333-444455556666"}
+{
+  "uptime": 4200,
+  "procRole": "Default",
+  "version": 2,
+  "userID": 501,
+  "deployVersion": 210,
+  "modelCode": "Mac14,2",
+  "coalitionID": 1234,
+  "osVersion": {
+    "train": "macOS 14.5",
+    "build": "23F79",
+    "releaseType": "User"
+  },
+  "captureTime": "2026-03-14 09:26:52.5200 +0100",
+  "incident": "B2C3D4E5-1111-4222-8333-444455556666",
+  "pid": 4321,
+  "translated": false,
+  "cpuType": "ARM-64",
+  "procLaunch": "2026-03-14 09:25:10.1000 +0100",
+  "procName": "Example",
+  "procPath": "/Applications/Example.app/Contents/MacOS/Example",
+  "bundleInfo": {
+    "CFBundleShortVersionString": "2.4.0",
+    "CFBundleVersion": "57",
+    "CFBundleIdentifier": "com.example.app"
+  },
+  "storeInfo": {
+    "deviceIdentifierForVendor": "00000000-AAAA-BBBB-CCCC-000000000001",
+    "thirdParty": true
+  },
+  "parentProc": "launchd",
+  "parentPid": 1,
+  "crashReporterKey": "00000000-AAAA-BBBB-CCCC-000000000002",
+  "bootSessionUUID": "00000000-AAAA-BBBB-CCCC-000000000003",
+  "sleepWakeUUID": "00000000-AAAA-BBBB-CCCC-000000000004",
+  "codeSigningID": "com.example.app",
+  "codeSigningTeamID": "ABCDE12345",
+  "exception": {
+    "codes": "0x0000000000000001, 0x0000000000000114",
+    "rawCodes": [
+      1,
+      276
+    ],
+    "type": "EXC_BAD_ACCESS",
+    "signal": "SIGSEGV",
+    "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000114"
+  },
+  "termination": {
+    "flags": 0,
+    "code": 11,
+    "namespace": "SIGNAL",
+    "indicator": "Segmentation fault: 11",
+    "byProc": "exc handler",
+    "byPid": 4321
+  },
+  "asi": {
+    "libsystem_c.dylib": [
+      "abort() called"
+    ],
+    "Example": [
+      "Fatal error: unexpected state while reading /Users/example/Library/Preferences/com.example.app.plist"
+    ]
+  },
+  "faultingThread": 0,
+  "threads": [
+    {
+      "triggered": true,
+      "id": 100001,
+      "queue": "com.apple.main-thread",
+      "frames": [
+        {
+          "imageOffset": 2056,
+          "symbol": "objc_msgSend",
+          "symbolLocation": 8,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 322996,
+          "symbol": "-[NSObject(NSKeyValueObserverRegistration) removeObserver:forKeyPath:context:]",
+          "symbolLocation": 196,
+          "imageIndex": 3
+        },
+        {
+          "imageOffset": 48212,
+          "symbol": "Loader.reload()",
+          "symbolLocation": 120,
+          "sourceFile": "/Users/example/Code/Example/Sources/Example/Loader.swift",
+          "sourceLine": 88,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 9100,
+          "symbol": "ExampleKit.Cache.evict()",
+          "symbolLocation": 44,
+          "sourceFile": "/Applications/Example.app/Contents/Frameworks/ExampleKit.framework/Cache.swift",
+          "sourceLine": 31,
+          "imageIndex": 1
+        },
+        {
+          "imageOffset": 556677,
+          "imageIndex": 3
+        },
+        {
+          "imageOffset": 1024,
+          "symbol": "main",
+          "symbolLocation": 12,
+          "sourceFile": "/Users/example/Code/Example/Sources/Example/main.swift",
+          "sourceLine": 5,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 25244,
+          "symbol": "start",
+          "symbolLocation": 5400,
+          "imageIndex": 4
+        }
+      ]
+    },
+    {
+      "id": 100002,
+      "name": "com.apple.NSEventThread",
+      "frames": [
+        {
+          "imageOffset": 3104,
+          "symbol": "mach_msg2_trap",
+          "symbolLocation": 8,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 80096,
+          "symbol": "mach_msg2_internal",
+          "symbolLocation": 76,
+          "imageIndex": 2
+        }
+      ]
+    }
+  ],
+  "usedImages": [
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4300000000,
+      "size": 376832,
+      "uuid": "aaaaaaaa-0000-4000-8000-000000000001",
+      "path": "/Applications/Example.app/Contents/MacOS/Example",
+      "name": "Example",
+      "CFBundleShortVersionString": "2.4.0",
+      "CFBundleIdentifier": "com.example.app",
+      "CFBundleVersion": "57"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4310000000,
+      "size": 344064,
+      "uuid": "aaaaaaaa-0000-4000-8000-000000000002",
+      "path": "/Applications/Example.app/Contents/Frameworks/ExampleKit.framework/Versions/A/ExampleKit",
+      "name": "ExampleKit"
+    },
+    {
+      "source": "P",
+      "arch": "arm64e",
+      "base": 6900000000,
+      "size": 393216,
+      "uuid": "aaaaaaaa-0000-4000-8000-000000000003",
+      "path": "/usr/lib/libobjc.A.dylib",
+      "name": "libobjc.A.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64e",
+      "base": 6910000000,
+      "size": 9000000,
+      "uuid": "aaaaaaaa-0000-4000-8000-000000000004",
+      "path": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "name": "Foundation"
+    },
+    {
+      "source": "P",
+      "arch": "arm64e",
+      "base": 6920000000,
+      "size": 600000,
+      "uuid": "aaaaaaaa-0000-4000-8000-000000000005",
+      "path": "/usr/lib/dyld",
+      "name": "dyld"
+    }
+  ],
+  "sharedCache": {
+    "base": 6900000000,
+    "size": 7715438592,
+    "uuid": "aaaaaaaa-0000-4000-8000-000000000006"
+  }
+}
